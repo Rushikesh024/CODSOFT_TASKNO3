@@ -1,0 +1,11 @@
+// Source code is decompiled from a .class file using FernFlower decompiler (from Intellij IDEA).
+public class ATMInterface {
+   public ATMInterface() {
+   }
+
+   public static void main(String[] var0) {
+      BankAccount var1 = new BankAccount((double)5000.0F);
+      ATM var2 = new ATM(var1);
+      var2.start();
+   }
+}
