@@ -1,0 +1,47 @@
+// Source code is decompiled from a .class file using FernFlower decompiler (from Intellij IDEA).
+import java.util.Scanner;
+
+class ATM {
+   BankAccount account;
+
+   ATM(BankAccount var1) {
+      this.account = var1;
+   }
+
+   void start() {
+      Scanner var1 = new Scanner(System.in);
+
+      int var2;
+      do {
+         System.out.println("\n===== ATM MENU =====");
+         System.out.println("1. Withdraw Money");
+         System.out.println("2. Deposit Money");
+         System.out.println("3. Check Balance");
+         System.out.println("4. Exit");
+         System.out.print("Enter your choice: ");
+         var2 = var1.nextInt();
+         switch (var2) {
+            case 1:
+               System.out.print("Enter amount to withdraw: ");
+               double var3 = var1.nextDouble();
+               this.account.withdraw(var3);
+               break;
+            case 2:
+               System.out.print("Enter amount to deposit: ");
+               double var5 = var1.nextDouble();
+               this.account.deposit(var5);
+               break;
+            case 3:
+               this.account.checkBalance();
+               break;
+            case 4:
+               System.out.println("Thank you for using ATM!");
+               break;
+            default:
+               System.out.println("Invalid choice!");
+         }
+      } while(var2 != 4);
+
+      var1.close();
+   }
+}
